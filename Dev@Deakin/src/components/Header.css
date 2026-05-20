@@ -1,0 +1,103 @@
+ .header-card {
+  --header-border: rgba(79, 70, 229, 0.12);
+  --header-shadow: 0 28px 48px rgba(59, 130, 246, 0.14);
+  --header-sheen: linear-gradient(120deg, rgba(99, 102, 241, 0.14) 0%, rgba(59, 130, 246, 0.08) 100%);
+  --header-icon-gradient: linear-gradient(135deg, #4f46e5 0%, #60a5fa 100%);
+  --header-icon-shadow: 0 16px 32px rgba(79, 70, 229, 0.22);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 34px 36px;
+  border-radius: 30px;
+  border: 1px solid var(--header-border);
+  box-shadow: var(--header-shadow);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.header-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--header-sheen);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.header-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.header-card__icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--header-icon-gradient);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 25px;
+  flex-shrink: 0;
+  box-shadow: var(--header-icon-shadow);
+}
+
+.header-card--emerald {
+  --header-border: rgba(16, 185, 129, 0.2);
+  --header-shadow: 0 28px 48px rgba(16, 185, 129, 0.18);
+  --header-sheen: linear-gradient(120deg, rgba(16, 185, 129, 0.15) 0%, rgba(45, 212, 191, 0.08) 100%);
+  --header-icon-gradient: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  --header-icon-shadow: 0 18px 34px rgba(16, 185, 129, 0.25);
+}
+
+.header-card--magenta {
+  --header-border: rgba(236, 72, 153, 0.2);
+  --header-shadow: 0 28px 52px rgba(236, 72, 153, 0.2);
+  --header-sheen: linear-gradient(120deg, rgba(236, 72, 153, 0.18) 0%, rgba(139, 92, 246, 0.12) 100%);
+  --header-icon-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+  --header-icon-shadow: 0 18px 34px rgba(236, 72, 153, 0.28);
+}
+
+.header-card--slate {
+  --header-border: rgba(100, 116, 139, 0.18);
+  --header-shadow: 0 26px 46px rgba(15, 23, 42, 0.18);
+  --header-sheen: linear-gradient(120deg, rgba(148, 163, 184, 0.16) 0%, rgba(203, 213, 225, 0.1) 100%);
+  --header-icon-gradient: linear-gradient(135deg, #64748b 0%, #94a3b8 100%);
+  --header-icon-shadow: 0 16px 32px rgba(100, 116, 139, 0.22);
+}
+
+.header-card__title {
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 8px;
+}
+
+.header-card__subtitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 28px;
+  }
+
+  .header-card__icon {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+
+  .header-card__title {
+    font-size: 24px;
+  }
+}

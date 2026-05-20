@@ -1,0 +1,95 @@
+================================================================================
+  FIREBASE FIRESTORE RULES DEPLOYMENT - STEP BY STEP
+================================================================================
+
+PROBLEM: "Missing or insufficient permissions" error when uploading posts
+
+SOLUTION: Deploy the Firestore security rules to Firebase
+
+================================================================================
+  EASIEST METHOD: Use Firebase Console (No CLI needed)
+================================================================================
+
+Step 1: Open your browser and go to:
+        https://console.firebase.google.com/
+
+Step 2: Click on your project: "sit313-e7fa4"
+
+Step 3: In the left sidebar, click: "Firestore Database"
+
+Step 4: At the top of the page, click the "Rules" tab
+
+Step 5: You'll see a text editor with existing rules. DELETE everything.
+
+Step 6: Open the file "firestore.rules" in this folder and COPY all content
+
+Step 7: PASTE the content into the Firebase Console rules editor
+
+Step 8: Click the "Publish" button (top right)
+
+Step 9: Wait for confirmation message "Rules published successfully"
+
+Step 10: DONE! Go back to your app and try uploading again.
+
+================================================================================
+  ALTERNATIVE: Use Command Line
+================================================================================
+
+If you prefer using command line:
+
+1. Open PowerShell in this folder (Shift + Right-click > "Open PowerShell here")
+
+2. Run this command:
+   npm install -g firebase-tools
+
+3. Wait for installation to complete
+
+4. Run this command:
+   firebase login
+
+5. A browser window will open - login with your Google account
+
+6. After successful login, run:
+   firebase deploy --only firestore:rules --project sit313-e7fa4
+
+7. Wait for "Deploy complete!" message
+
+8. DONE! Try uploading again.
+
+================================================================================
+  WHAT WAS FIXED IN THE CODE
+================================================================================
+
+✓ postService.js - Now includes user authentication
+✓ saveArticle() - Adds userId and userEmail automatically
+✓ saveQuestion() - Adds userId and userEmail automatically
+✓ All functions check if user is logged in before creating posts
+
+================================================================================
+  VERIFICATION
+================================================================================
+
+After deploying rules, test by:
+
+1. Make sure you're LOGGED IN to your app
+2. Go to "Create Post" page
+3. Fill in the form (Question or Article)
+4. Click "Publish"
+5. Should work without permission errors!
+
+If still having issues:
+- Check browser console (F12) for error messages
+- Make sure you're logged in (check top right of your app)
+- Clear browser cache and try again
+- Verify rules were deployed in Firebase Console
+
+================================================================================
+  NEED HELP?
+================================================================================
+
+Check these files for more details:
+- QUICK_FIX.md - Quick reference guide
+- FIREBASE_SETUP.md - Detailed explanation
+- firestore.rules - The actual security rules
+
+================================================================================

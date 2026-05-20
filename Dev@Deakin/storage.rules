@@ -1,0 +1,23 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Tutorial videos and thumbnails
+    match /tutorials/{userId}/{tutorialId}/{fileName} {
+      allow read: if true;
+      allow write: if isAuthenticated()
+                   && request.auth.uid == userId
+                   && request.resource.size < 500 * 1024 * 1024
+                   && (request.resource.contentType.matches('video/.*')
+                      || request.resource.contentType == 'image/jpeg');
+    }
+
+    // Default deny
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
